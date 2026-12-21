@@ -21,8 +21,7 @@ abstract class AbstractRSA {
           RSAEngine(),
         );
       case RSADigest.SHA1:
-      default:
-        return OAEPEncoding.withSHA1(RSAEngine());
+      return OAEPEncoding.withSHA1(RSAEngine());
     }
   }
 
@@ -211,7 +210,13 @@ enum RSASignDigest {
 
 final _digestIdFactoryMap = <RSASignDigest, _DigestIdFactory>{
   RSASignDigest.SHA256: _DigestIdFactory(
-      decodeHexString('0609608648016503040201'), () => SHA256Digest())
+    decodeHexString('0609608648016503040201'),
+    () => SHA256Digest(),
+  ),
+  RSASignDigest.SHA512: _DigestIdFactory(
+    decodeHexString('0609608648016503040203'),
+    () => SHA512Digest(),
+  ),
 };
 
 class _DigestIdFactory {
